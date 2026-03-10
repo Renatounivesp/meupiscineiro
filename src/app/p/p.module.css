@@ -1,0 +1,221 @@
+.container {
+    min-height: 100vh;
+    background: var(--background);
+}
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--foreground);
+}
+
+.logoIcon {
+    color: var(--primary);
+}
+
+.navActions {
+    display: flex;
+    gap: 1rem;
+}
+
+.loginBtn {
+    font-weight: 700;
+    color: var(--muted-foreground);
+    padding: 0.5rem 1rem;
+}
+
+.registerBtn {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    padding: 0.5rem 1.25rem;
+    border-radius: 99px;
+}
+
+.main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--muted-foreground);
+    margin-bottom: 3rem;
+}
+
+.searchContainer {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 1.5rem;
+    color: var(--muted-foreground);
+}
+
+.searchContainer input {
+    width: 100%;
+    padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+    border-radius: 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 1.1rem;
+    color: var(--foreground);
+    outline: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.searchContainer input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 10px 40px rgba(var(--primary-rgb), 0.2);
+}
+
+.shopGrid {
+    margin-bottom: 4rem;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2rem;
+}
+
+.sectionHeader h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.sectionHeader span {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.shopCard {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 2rem;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.shopCard:hover {
+    transform: translateY(-8px);
+}
+
+.shopCover {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+}
+
+.shopInfo {
+    padding: 1.5rem;
+}
+
+.shopInfo h3 {
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.shopTags {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.emptyState {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem;
+    opacity: 0.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ctaCard {
+    padding: 3rem;
+    border-radius: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.ctaText {
+    flex: 1;
+}
+
+.ctaText h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.ctaBtn {
+    background: var(--foreground);
+    color: var(--background);
+    padding: 1rem 2rem;
+    border-radius: 99px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.footer {
+    text-align: center;
+    padding: 4rem;
+    opacity: 0.5;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .ctaCard {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+}

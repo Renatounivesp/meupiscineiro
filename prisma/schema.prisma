@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+}
+
+model Shop {
+  id              String         @id @default(cuid())
+  name            String
+  slug            String         @unique
+  logoUrl         String?
+  ownerAvatarUrl  String?
+  primaryColor    String         @default("#3b82f6")
+  secondaryColor  String         @default("#1e3a8a")
+  email           String         @unique
+  password        String
+  isActive        Boolean        @default(true)
+  monthlyPrice    Float          @default(39.90)
+  pointExchangeRate Float        @default(1.0) // 1 BRL = X Points
+  trialEndsAt     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  customers       Customer[]
+  rewards         Reward[]
+  transactions    Transaction[]
+}
+
+model Customer {
+  id           String        @id @default(cuid())
+  name         String
+  identifier   String        // phone or email
+  points       Int           @default(0)
+  shopId       String
+  shop         Shop          @relation(fields: [shopId], references: [id])
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+  
+  @@unique([identifier, shopId])
+}
+
+model Reward {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  pointCost   Int
+  shopId      String
+  shop        Shop     @relation(fields: [shopId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Transaction {
+  id         String   @id @default(cuid())
+  type       String   // "EARN" or "REDEEM"
+  amount     Int
+  reason     String?
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  shopId     String
+  shop       Shop     @relation(fields: [shopId], references: [id])
+  createdAt  DateTime @default(now())
+}
